@@ -4,6 +4,35 @@ const header = document.querySelector('.site-header');
 if (header) {
   const toggle = header.querySelector('.site-menu-toggle');
   const nav = header.querySelector('.site-nav');
+  const compactLayout = window.matchMedia('(max-width: 1060px)');
+  const links = [...nav.querySelectorAll(':scope > a')];
+  const secondarySections = new Set(['compare', 'downloads', 'sources', 'contact']);
+  const secondaryLinks = links.filter(link => secondarySections.has(link.dataset.section));
+  const more = document.createElement('details');
+  const moreLabel = document.createElement('summary');
+  const moreLinks = document.createElement('div');
+  more.className = 'site-nav-more';
+  moreLabel.textContent = 'More';
+  moreLinks.className = 'site-nav-more-links';
+  more.append(moreLabel, moreLinks);
+  more.toggleAttribute('data-current', secondaryLinks.some(link => link.hasAttribute('aria-current')));
+
+  function restoreNavigationLayout() {
+    if (!secondaryLinks.length) return;
+    const focused = document.activeElement;
+    if (compactLayout.matches) {
+      if (!more.isConnected) return;
+      nav.prepend(...links);
+      more.remove();
+      more.open = false;
+      if (focused === moreLabel || secondaryLinks.includes(focused)) toggle.focus();
+      return;
+    }
+    moreLinks.append(...secondaryLinks);
+    nav.append(more);
+    if (secondaryLinks.includes(focused)) moreLabel.focus();
+  }
+
   const menu = open => {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
@@ -11,16 +40,29 @@ if (header) {
   };
   header.dataset.menuReady = '';
   toggle.addEventListener('click', () => menu(toggle.getAttribute('aria-expanded') !== 'true'));
-  nav.addEventListener('click', event => { if (event.target.closest('a')) menu(false); });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+      menu(false);
+      more.open = false;
+    }
+  });
   const closeWhenOutside = event => {
     if (nav.hasAttribute('data-open') && !header.contains(event.target)) menu(false);
+    if (more.open && !more.contains(event.target)) more.open = false;
   };
   document.addEventListener('pointerdown', closeWhenOutside);
   document.addEventListener('focusin', closeWhenOutside);
-  const compactLayout = window.matchMedia?.('(max-width: 1060px)');
-  compactLayout?.addEventListener?.('change', () => menu(false));
+  compactLayout.addEventListener('change', () => {
+    menu(false);
+    restoreNavigationLayout();
+  });
+  restoreNavigationLayout();
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    if (event.key !== 'Escape') return;
+    if (more.open) {
+      more.open = false;
+      moreLabel.focus();
+    } else if (toggle.getAttribute('aria-expanded') === 'true') {
       menu(false);
       toggle.focus();
     }
