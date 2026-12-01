@@ -671,3 +671,60 @@ html body.building-pages #previewLinks .building-card .building-card-link {heigh
 html body.building-pages main#main .study-directory-group a span {padding-bottom:0;}
 html body.building-pages main#main .study-directory-group small {display:block;margin:auto 0 0;padding:4px 14px 12px;color:var(--study-muted);font:450 15px/1.4 var(--face);}
 @media(max-width:520px){html body.building-pages main#main .study-directory-group small {box-sizing:content-box;min-height:2.8em;padding:4px 10px 10px;}}
+
+/* Building detail pages share their portrait, project facts, and source links. */
+html body.profile-page main#main .profile-breadcrumb {
+  column-gap: 4px;
+  margin: -8px 0 6px;
+}
+html body.profile-page main#main :is(.profile-breadcrumb a, .profile-photo-jump) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size, 44px);
+  padding-inline: 7px;
+  border-radius: 6px;
+}
+html body.profile-page main#main :is(.profile-breadcrumb a, .profile-photo-jump):hover {
+  background: var(--link-hover);
+}
+html body.profile-page main#main .profile-intro p {
+  align-items: center;
+  margin-top: 4px;
+  column-gap: 10px;
+}
+html body.profile-page main#main .profile-model {
+  min-width: 0;
+  background: var(--study-surface);
+}
+html body.profile-page main#main .profile-model img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+html body.profile-page main#main .profile-model figcaption { background: var(--surface, #fff); }
+html body.profile-page main#main .profile-facts {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--study-rule);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+html body.profile-page main#main .profile-facts dl > div:last-child {
+  padding-inline: 8px;
+  border-radius: 5px;
+  background: var(--study-surface);
+}
+html body.profile-page main#main .profile-facts dl > div:last-child dd { font-weight: 560; }
+html body.profile-page main#main :is(.profile-map-links, .profile-actions, .real-links) { gap: 6px; }
+html body.profile-page main#main :is(.profile-map-links, .profile-actions, .real-links) a {
+  max-width: 100%;
+  border: 1px solid var(--study-rule);
+  overflow-wrap: anywhere;
+}
+html body.profile-page main#main #realTitle {
+  scroll-margin-top: calc(var(--site-header-height, 64px) + 16px);
+}
+@media (max-width: 860px) {
+  html body.profile-page main#main .profile-overview { grid-template-columns: minmax(0, 1fr); }
+}
