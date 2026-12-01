@@ -1,0 +1,62 @@
+/* Scoped to the home and neighbourhood pages using this edition's navigation. */
+html:root .city-home .city-intro-copy {
+  display: block;
+  padding-bottom: clamp(14px, 1.8vw, 24px);
+}
+.city-home .home-title-group .home-creator {
+  display: inline-flex;
+  gap: 8px;
+  margin: 4px 0 0 -6px;
+  padding-inline: 6px;
+  font-size: 14px;
+}
+.city-home .home-title-group .home-creator img { width: 27px; height: 27px; }
+.city-home .home-plate-controls { margin: 0 0 10px; }
+.city-home .home-plate-controls:has(.home-plate-switch[hidden]) { display: none; }
+html:root .city-home .home-plate-controls .home-plate-switch:not([hidden]) {
+  display: flex;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  gap: 3px;
+}
+.city-home .home-plate-controls .home-plate-switch button { white-space: nowrap; }
+html:root .city-home .city-plate figcaption > div { margin-inline-start: auto; }
+@media (max-width: 480px) {
+  html:root .city-home .home-plate-controls .home-plate-switch:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    width: min(100%, 350px);
+  }
+  .city-home .home-plate-controls .home-plate-switch button {
+    min-width: 0;
+    padding: 5px 4px;
+    font-size: 14px;
+  }
+}
+
+.place-directory .place-filter {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 350px);
+  margin: 0 0 2px;
+  color: var(--muted);
+  font: 500 15px/1.4 var(--face);
+}
+.place-directory .place-filter[hidden], .place-directory .place-filter-result[hidden],
+.place-directory .place-card[hidden], .place-directory .place-directory-group[hidden],
+.place-directory[data-filtering] [data-reading-rail] { display: none; }
+.place-directory .place-filter input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--control-size, 44px);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--panel);
+  color: var(--ink);
+  font: 450 16px/1.4 var(--face);
+}
+.place-directory .place-filter-result { margin: 0; color: var(--muted); }
+.place-directory[data-filtering] .place-directory-layout { grid-template-columns: minmax(0, 1fr); }
+.place-main .place-study[id] { scroll-margin-top: calc(var(--site-header-height, 64px) + 20px); }

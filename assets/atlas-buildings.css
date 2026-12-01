@@ -583,7 +583,7 @@ html body.building-pages main#main .building-formats {
   position:sticky; top:calc(var(--site-header-height,64px) + 4px); z-index:5;
   align-self:start; justify-self:start; margin:0 0 24px; background:var(--switch-tray,#eeefec);
 }
-html body.building-pages main#main .building-formats a {min-height:40px;white-space:nowrap;}
+html body.building-pages main#main .building-formats a {min-height:var(--control-size,44px);white-space:nowrap;}
 html body.building-pages #modelChooser:not([hidden]) {
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"filters count" "cards cards";
   gap:24px;align-items:end;
@@ -622,10 +622,14 @@ html body.building-pages main#main .building-card .building-card-link:is(:hover,
 html body.building-pages main#main .study-directory-group img {
   display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--study-surface);
 }
-html body.building-pages main#main .study-directory-group a span,
-html body.building-pages main#main .building-card .building-card-link :is(h2,h3,h4) {
+html body.building-pages main#main .study-directory-group a span {
   display:block;margin:0;padding:12px 14px;box-sizing:content-box;min-height:2.56em;
   color:var(--study-ink);font:550 17px/1.28 var(--face);letter-spacing:-.02em;
+}
+html body.building-pages main#main .building-card .building-card-link :is(h2,h3,h4) {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  min-block-size:2lh; margin:12px 0; padding:0 12px; overflow:hidden; overflow-wrap:anywhere;
+  color:var(--study-ink); font:550 clamp(17px,1.45vw,20px)/1.25 var(--face); letter-spacing:-.02em;
 }
 html body.building-pages main#main .sheet-back {display:inline-flex;align-items:center;min-height:44px;border-radius:7px;padding:8px 12px;margin:0 0 12px;text-decoration:none;font:520 15px/1.35 var(--face);}
 html body.building-pages main#main .sheet-back:hover {background:var(--switch-tray,#eeefec);}
@@ -633,14 +637,20 @@ html body.building-pages main#main > :is(.render-project,.model-change) {border:
 html body.building-pages main#main :is(.study-browser,.study-list,.study-directory-group,.study-directory-group li)[hidden] {display:none;}
 html body.building-pages main#main select.ui-select {align-items:center;padding-block:0;line-height:normal;min-height:46px;height:46px;background-position:right 14px center;}
 html body.building-pages main#main input.ui-input {height:46px;}
+html body.building-pages #previewLinks:not(.is-grouped),
 html body.building-pages #previewLinks .building-row {align-items:stretch;grid-auto-rows:1fr;gap:clamp(16px,2vw,28px);}
+html body.building-pages #previewLinks .building-card {min-width:0;}
 html body.building-pages #previewLinks .building-card .building-card-link {height:100%;}
+@media(min-width:1000px) {
+  html body.building-pages #previewLinks {--catalogue-tracks:repeat(3,minmax(0,1fr));}
+}
 @media(max-width:700px) {
-  html body.building-pages:not(.model-selected) main#main :is(.building-intro-copy p,.reference-intro-copy p,.subtitle) {font-size:16px;min-height:3em;}
+  html body.building-pages:not(.model-selected) main#main :is(.building-intro-copy p,.reference-intro-copy p,.subtitle) {font-size:16px;min-height:3lh;}
   html body.building-pages #modelChooser:not([hidden]) {grid-template-columns:minmax(0,1fr);grid-template-areas:"filters" "count" "cards";gap:14px;}
   html body.building-pages #modelChooser .building-filters,
   html body.building-pages main#main .study-browser {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
   html body.building-pages #modelChooser .building-filters label:first-child {grid-column:1/-1;max-width:none;}
+  html body.building-pages #modelChooser :is(.ui-input,.ui-select) {font-size:16px;}
   html body.building-pages #modelChooser #choiceStatus,
   html body.building-pages main#main .study-browser [role="status"] {grid-column:1/-1;justify-self:end; margin:0;line-height:1.4;}
   html body.building-pages main#main .study-list {margin-top:16px;}
@@ -648,9 +658,10 @@ html body.building-pages #previewLinks .building-card .building-card-link {heigh
 @media(max-width:520px) {
   html body.building-pages main#main {--catalogue-tracks:repeat(2,minmax(0,1fr));}
   html body.building-pages main#main .study-directory-group ul,
+  html body.building-pages #previewLinks:not(.is-grouped),
   html body.building-pages #previewLinks .building-row {gap:12px;}
-  html body.building-pages main#main .study-directory-group a span,
-  html body.building-pages main#main .building-card .building-card-link :is(h2,h3,h4) {font-size:16px;padding:10px;min-height:2.56em;}
+  html body.building-pages main#main .study-directory-group a span {font-size:16px;padding:10px;min-height:2.56em;}
+  html body.building-pages main#main .building-card .building-card-link :is(h2,h3,h4) {margin-block:10px;padding-inline:10px;}
 }
 @media(max-width:520px) {
   html body.building-pages main#main .building-formats {display:grid;grid-template-columns:auto auto auto;justify-content:stretch;width:fit-content;max-width:100%;}
@@ -660,3 +671,60 @@ html body.building-pages #previewLinks .building-card .building-card-link {heigh
 html body.building-pages main#main .study-directory-group a span {padding-bottom:0;}
 html body.building-pages main#main .study-directory-group small {display:block;margin:auto 0 0;padding:4px 14px 12px;color:var(--study-muted);font:450 15px/1.4 var(--face);}
 @media(max-width:520px){html body.building-pages main#main .study-directory-group small {box-sizing:content-box;min-height:2.8em;padding:4px 10px 10px;}}
+
+/* Building detail pages share their portrait, project facts, and source links. */
+html body.profile-page main#main .profile-breadcrumb {
+  column-gap: 4px;
+  margin: -8px 0 6px;
+}
+html body.profile-page main#main :is(.profile-breadcrumb a, .profile-photo-jump) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size, 44px);
+  padding-inline: 7px;
+  border-radius: 6px;
+}
+html body.profile-page main#main :is(.profile-breadcrumb a, .profile-photo-jump):hover {
+  background: var(--link-hover);
+}
+html body.profile-page main#main .profile-intro p {
+  align-items: center;
+  margin-top: 4px;
+  column-gap: 10px;
+}
+html body.profile-page main#main .profile-model {
+  min-width: 0;
+  background: var(--study-surface);
+}
+html body.profile-page main#main .profile-model img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+html body.profile-page main#main .profile-model figcaption { background: var(--surface, #fff); }
+html body.profile-page main#main .profile-facts {
+  min-width: 0;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--study-rule);
+  border-radius: 10px;
+  background: var(--surface, #fff);
+}
+html body.profile-page main#main .profile-facts dl > div:last-child {
+  padding-inline: 8px;
+  border-radius: 5px;
+  background: var(--study-surface);
+}
+html body.profile-page main#main .profile-facts dl > div:last-child dd { font-weight: 560; }
+html body.profile-page main#main :is(.profile-map-links, .profile-actions, .real-links) { gap: 6px; }
+html body.profile-page main#main :is(.profile-map-links, .profile-actions, .real-links) a {
+  max-width: 100%;
+  border: 1px solid var(--study-rule);
+  overflow-wrap: anywhere;
+}
+html body.profile-page main#main #realTitle {
+  scroll-margin-top: calc(var(--site-header-height, 64px) + 16px);
+}
+@media (max-width: 860px) {
+  html body.profile-page main#main .profile-overview { grid-template-columns: minmax(0, 1fr); }
+}

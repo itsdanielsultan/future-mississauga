@@ -29,6 +29,28 @@ header.site-header .site-nav a:hover,header.site-header .site-nav a[aria-current
 header.site-header .site-nav a[aria-current]::after{content:'';position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--site-accent)}
 .site-header .site-menu-toggle{display:none;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 12px;border:1px solid var(--site-line);border-radius:8px;background:#fff;color:var(--site-ink);font:15px/1.4 var(--site-font-body);cursor:pointer}
 .site-header .site-menu-toggle:hover,.site-header .site-menu-toggle[aria-expanded=true]{background:var(--site-accent-soft);color:var(--site-accent)}
+.site-nav-more {position:relative;flex:none}
+.site-nav-more > summary {
+  display:flex;align-items:center;gap:7px;min-height:var(--control-size,44px);
+  padding-inline:12px;border-radius:7px;cursor:pointer;list-style:none;
+  color:#505257;font:520 14px/1.3 var(--face,var(--site-font-body));
+}
+.site-nav-more > summary::-webkit-details-marker {display:none}
+.site-nav-more > summary::after {
+  content:"";width:5px;height:5px;border-right:1px solid;border-bottom:1px solid;
+  transform:translateY(-2px) rotate(45deg);
+}
+.site-nav-more > summary:hover,.site-nav-more[open] > summary {background:#f3f3f4;color:var(--ink)}
+.site-nav-more[data-current] > summary {background:#eaeaec;color:#202124}
+.site-header .site-nav-more > summary:focus-visible {outline:2px solid #345a88;outline-offset:3px}
+.site-nav-more-links {
+  position:absolute;z-index:2;top:calc(100% + 8px);right:0;min-width:168px;
+  padding:5px;background:var(--panel,#fff);border:1px solid var(--line);
+  border-radius:8px;box-shadow:0 8px 22px #15171a1a;
+}
+html:root body header.site-header .site-nav .site-nav-more-links a {
+  display:flex;justify-content:flex-start;padding-inline:12px;
+}
 html .icon-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px!important;height:44px!important;min-width:44px;min-height:44px;padding:0!important;line-height:1!important;color:var(--site-ink);border:1px solid var(--site-line)!important;border-radius:8px;background:#fff;text-decoration:none;cursor:pointer}
 .icon-button svg{display:block;width:20px;height:20px;flex:none;margin:0}
 html .icon-button:hover{background:var(--site-accent-soft);color:var(--site-accent)}

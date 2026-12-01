@@ -296,7 +296,7 @@ html body[data-atlas-media] .screening figcaption a { color: var(--wall-ink); fo
   html body[data-atlas-media] .media-mast { gap: 12px; padding-bottom: 16px; }
   html body[data-atlas-media] .gallery-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   html body[data-atlas-media] .gallery-search { grid-column: 1 / -1; }
-  html body[data-atlas-media] .gallery-controls { grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; }
+  html body[data-atlas-media] .gallery-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
   html body[data-atlas-media] #resultCount { grid-column: 1 / -1; justify-self: start; padding: 0 0 16px; }
   html body[data-atlas-media] .social-context { grid-template-columns: 1fr; }
   html body[data-atlas-media] .skyline-window { gap: 12px; }
@@ -361,7 +361,7 @@ html body[data-atlas-media] .picture-card + .gallery-collection-title {
   border-top:1px solid var(--wall-line); padding-top:clamp(24px,3vw,40px);
 }
 
-html body[data-atlas-media] .media-mast + [data-compare-panel] .compare-tools,
+html body[data-atlas-media] .media-mast ~ [data-compare-panel] .compare-tools,
 html body[data-atlas-media] [data-compare-panel="stages"] .skyline-window { margin-top:clamp(16px,2vw,24px); }
 @media(max-width:560px) {
   html body[data-atlas-media] main .skyline-formats { display:grid; width:100%; grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -403,7 +403,7 @@ html body[data-atlas-media] main :is(.card-text,.card-caption) > a[download] {
 }
 html body[data-atlas-media] main :is(.card-text,.card-caption) > a[download] svg { width:20px; height:20px; }
 html body[data-atlas-media] main :is(.card-text,.card-caption) > a[download][data-resolution]:not([data-resolution=""]) {
-  display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto; min-width:44px; padding-inline:9px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; width:auto !important; min-width:44px; padding-inline:9px !important;
 }
 html body[data-atlas-media] main a[download][data-resolution]::before {
   content:attr(data-resolution); font:550 14px/1.2 var(--face,sans-serif); white-space:nowrap;
