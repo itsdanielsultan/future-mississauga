@@ -1,4 +1,4 @@
-import {activeArtworkEdition,galleryPlateEdition} from './active-artwork-edition.mjs';
+import {activeArtworkEdition,galleryPlateCatalogue,galleryPlateEdition} from './active-artwork-edition.mjs';
 import {validateAuthoredBuildingArtwork} from './validate-authored-building-artwork.mjs';
 import {DOWNTOWN_CURRENT_MANIFEST_SHA256} from '../public/downtown-current-media-policy.js';
 import {MEADOWVALE_MANIFEST_SHA256,MEADOWVALE_IDENTITIES} from '../public/meadowvale-media-policy.js';
@@ -177,7 +177,7 @@ export async function validateRefinedPictureStructure(site){
  const publishedEdition=activeArtworkEdition(site);
  const gallery=await readFile(join(site,'gallery.html'),'utf8');
  const galleryEdition=galleryPlateEdition(gallery);
- const plateEdition=await load(site,'data/city-plates-'+galleryEdition+'.json');
+ const plateEdition=await load(site,galleryPlateCatalogue(gallery,galleryEdition));
  const priorEdition=galleryEdition===publishedEdition
    ? null : await load(site,'data/city-plates-'+publishedEdition+'.json');
  const previousById=new Map((priorEdition?.plates || []).map(plate => [plate.id, plate]));

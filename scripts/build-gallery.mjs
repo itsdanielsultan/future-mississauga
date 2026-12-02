@@ -1,6 +1,6 @@
 import {readFile, writeFile, rename} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
-import {galleryPlateEdition} from './active-artwork-edition.mjs';
+import {galleryPlateCatalogue,galleryPlateEdition} from './active-artwork-edition.mjs';
 import {buildGalleryCatalogue} from '../public/gallery-catalogue.js';
 import {plateCaption, publicationResolution} from '../public/edition-pictures.js';
 
@@ -44,7 +44,7 @@ if (process.argv[1]===fileURLToPath(import.meta.url)) {
   const arg=process.argv.indexOf('--edition');
   const stamp=arg!==-1 ? process.argv[arg+1] : galleryPlateEdition(html);
   if(!/^\d{8}$/.test(stamp))throw Error('Supply --edition YYYYMMDD');
-  const [districts, edition]=await Promise.all([read('data/districts.json'),read('data/city-plates-'+stamp+'.json')]);
+  const [districts, edition]=await Promise.all([read('data/districts.json'),read(galleryPlateCatalogue(html,stamp))]);
   const {content,options,count}=staticLandscapeGallery(JSON.parse(districts),JSON.parse(edition).plates);
   const out=html.replace(/(<select[^>]+id="galleryArea"[^>]*>)[\s\S]*?<\/select>/,'$1<option value="all">All areas</option>'+options+'</select>')
     .replace(/(<p[^>]+id="galleryResult"[^>]*>)[^<]*<\/p>/,'$1'+count+' images</p>')

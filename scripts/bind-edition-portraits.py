@@ -9,7 +9,9 @@ gallery = (public / "gallery.html").read_text()
 grid = re.search(r'<div\b(?=[^>]*\bid="galleryGrid")(?=[^>]*\bdata-edition="(\d{8})")[^>]*>', gallery)
 if not grid:
     raise ValueError("Gallery does not specify its dated plate catalogue")
-plates = {p["id"]: p for p in json.loads((public / f"data/city-plates-{grid[1]}.json").read_text())["plates"]}
+selected = re.search(r'<main\b[^>]*\bdata-plate-catalogue="(data/city-plates-(\d{8})(?:-[a-z0-9-]+)?\.json)"', gallery)
+source = selected[1] if selected and selected[2] == grid[1] else f"data/city-plates-{grid[1]}.json"
+plates = {p["id"]: p for p in json.loads((public / source).read_text())["plates"]}
 page = public / "social.html"
 
 def bind(card):

@@ -24,6 +24,11 @@ function webpSize(bytes) {
     default: throw new Error('Unsupported WebP frame');
   }
 }
+function artworkSize(bytes, url) {
+  if (!url.endsWith('.png')) return webpSize(bytes);
+  assert.deepEqual(bytes.subarray(0,8),Buffer.from([137,80,78,71,13,10,26,10]),url+' PNG signature');
+  return [bytes.readUInt32BE(16),bytes.readUInt32BE(20)];
+}
 
 export async function validateAuthoredBuildingArtwork(site,{active=false}={}) {
   const publicJSON=name=>json(join(site,'data',name+'.json'));
@@ -38,7 +43,24 @@ export async function validateAuthoredBuildingArtwork(site,{active=false}={}) {
     const bytes=await readFile(join(site,url));
     assert.equal(hash(bytes),asset.sha256,url+' bytes diverge from the render receipt');
     assert.deepEqual([asset.width,asset.height],size,url+' registered dimensions');
-    assert.deepEqual(webpSize(bytes),size,url+' intrinsic dimensions');
+    assert.deepEqual(artworkSize(bytes,url),size,url+' intrinsic dimensions');
+  }
+  const replacements=new Map();
+  if(active) {
+    const refresh=await publicJSON('building-artwork-20261201').catch(error=>{
+      if(error.code==='ENOENT')return null;
+      throw error;
+    });
+    if(refresh) {
+      assert.equal(refresh.edition,'2026-12-01');
+      for(const {replaces,...asset} of refresh.images) {
+        assert.match(replaces,/^gallery\/edition-20261121\/(?:buildings\/(?:cards\/)?|exteriors\/)(?:aldo-1422-study|artform)(?:-[\w-]+)?\.(?:webp|png)$/);
+        assert.equal(asset.url,replaces.replace('edition-20261121','edition-20261201'));
+        assert(!replacements.has(replaces),replaces+' repeated artwork binding');
+        await image(asset,asset.url,[asset.width,asset.height]);
+        replacements.set(replaces,asset);
+      }
+    }
   }
   async function sources(current,original) {
     assert.deepEqual(current,original,'accepted authored model bindings');
@@ -77,11 +99,13 @@ export async function validateAuthoredBuildingArtwork(site,{active=false}={}) {
       await image(r.cardImage,root+cardFolder+'/cards/'+id+'.webp',[640,480]);
       if(!isProfile)assert.deepEqual(pictures.get(id)?.image,r.cardImage,id+' landmark directory thumbnail');
       if(!active)continue;
+      const activeFull=replacements.get(full.url)||full;
+      const activeCard=replacements.get(r.cardImage.url)||r.cardImage;
       if(isProfile||features[id]){
-        assert.deepEqual(features[id].displayImage,full,id+' public full-sized picture');
-        assert.deepEqual(features[id].cardImage,r.cardImage,id+' public authored thumbnail');
+        assert.deepEqual(features[id].displayImage,activeFull,id+' public full-sized picture');
+        assert.deepEqual(features[id].cardImage,activeCard,id+' public authored thumbnail');
       }
-      assert.deepEqual(cards.get(id)?.image,r.cardImage,id+' current catalogue binding');
+      assert.deepEqual(cards.get(id)?.image,activeCard,id+' current catalogue binding');
     }
   }
   return {profiles:30,landmarks:8,files:76};

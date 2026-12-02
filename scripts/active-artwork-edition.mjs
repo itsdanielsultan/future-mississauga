@@ -20,3 +20,8 @@ export function galleryPlateEdition(html) {
   assert(grid, 'Gallery must identify its dated plate catalogue');
   return grid[1];
 }
+
+export function galleryPlateCatalogue(html, edition=galleryPlateEdition(html)) {
+  const catalogue = /<main\b[^>]*\bdata-plate-catalogue="(data\/city-plates-(\d{8})(?:-[a-z0-9-]+)?\.json)"/.exec(html);
+  return catalogue?.[2] === edition ? catalogue[1] : 'data/city-plates-'+edition+'.json';
+}
