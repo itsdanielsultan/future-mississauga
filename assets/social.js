@@ -1,4 +1,4 @@
-import {loadEditionPlates,pictureEditionCatalogue,plateCaption} from './edition-pictures.js?v=20261201-render-pins';
+import {loadEditionPlates,pictureEditionCatalogue,plateCaption} from './edition-pictures.js?v=20261201-supplement';
 const retryPreview = image => {
   if (image.dataset.retried) return;
   image.dataset.retried = 'true';

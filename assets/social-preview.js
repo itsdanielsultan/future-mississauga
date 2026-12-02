@@ -1,4 +1,4 @@
-import {loadEditionPlates,pictureEditionCatalogue,editionPreview} from './edition-pictures.js?v=20261201-render-pins';
+import {loadEditionPlates,pictureEditionCatalogue,editionPreview} from './edition-pictures.js?v=20261201-supplement';
 import {createImagePreview,createResolvedPreview} from './image-preview.js?v=20261120-plates';
 import {mediaPreviewInfo} from './clean-media.js?v=20261113-design2';
 import {resolveMedia} from './media-on-demand.js';

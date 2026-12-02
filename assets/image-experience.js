@@ -1,10 +1,10 @@
-import {installSocialPreview} from './social-preview.js?v=20261201-render-pins';
+import {installSocialPreview} from './social-preview.js?v=20261201-supplement';
 import {installDocumentPreviews} from './document-preview.js?v=20261121-pagination';
 import {installImagePreviews,updateCleanImageCaption,previewDownloadURL} from './image-preview.js?v=20261120-plates';
 import {mediaPreviewInfo} from './clean-media.js?v=20261113-design2';
 import {resolveStudyImage} from './neighbourhood-media.js?v=20261113-design2';
 import {resolveMedia,installResponsiveImages} from './media-on-demand.js';
-import {loadEditionPlates,pictureEditionCatalogue,editionPreview,publicationResolution} from './edition-pictures.js?v=20261201-render-pins';
+import {loadEditionPlates,pictureEditionCatalogue,editionPreview,publicationResolution} from './edition-pictures.js?v=20261201-supplement';
 installImagePreviews(async(image,anchor)=>{
   if(anchor?.dataset?.revisionPanel){
     const width=Number(anchor.dataset.previewWidth),height=Number(anchor.dataset.previewHeight);
