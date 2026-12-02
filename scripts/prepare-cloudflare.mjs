@@ -87,7 +87,9 @@ try{
   }
   await writeFile(join(stage,'published-media.json'),JSON.stringify({...archive,...Object.fromEntries(objects)},null,2)+'\n');
   const source=await readFile(join(root,'cloudflare/media-worker.mjs'),'utf8');
-  await writeFile(join(stage,'worker.mjs'),source+'\nexport default serveMedia('+JSON.stringify(files)+','+JSON.stringify('/'+atlas)+','+JSON.stringify(archive)+','+JSON.stringify([...staticPrints])+');\n');
+  // Only the default entrypoint is a Worker handler. Keep helper exports in the source module.
+  const workerSource=source.replace(/^export (?=(?:const legacyAtlasPath|function serveMedia)\b)/gm,'');
+  await writeFile(join(stage,'worker.mjs'),workerSource+'\nexport default serveMedia('+JSON.stringify(files)+','+JSON.stringify('/'+atlas)+','+JSON.stringify(archive)+','+JSON.stringify([...staticPrints])+');\n');
   await copyFile(join(root,'cloudflare/suggestions.mjs'),join(stage,'suggestions.mjs'));
   await copyFile(join(root,'cloudflare/suggestions.sql'),join(stage,'suggestions.sql'));
   const config={name:'future-mississauga-preview',main:'worker.mjs',compatibility_date:'2026-11-01',workers_dev:true,preview_urls:true,assets:{directory:'./assets',binding:'ASSETS',html_handling:'none',not_found_handling:'none',run_worker_first:[legacyAtlasPath,'/api/suggestions','/api/suggestions/*']},r2_buckets:[{binding:'MEDIA',bucket_name:'future-mississauga-media'}]};

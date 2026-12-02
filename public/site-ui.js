@@ -1,4 +1,5 @@
 import {bindPlateSwitchDrag} from './plate-switch-drag.js';
+import './section-return.js?v=20261202-return1';
 
 const header = document.querySelector('.site-header');
 if (header) {

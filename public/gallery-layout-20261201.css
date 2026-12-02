@@ -1,33 +1,30 @@
 html body[data-atlas-media] .pictures .gallery-grid {
-  gap: clamp(20px, 2.6vw, 36px) var(--wall-gap);
+  gap: clamp(16px, 2vw, 28px) var(--wall-gap);
 }
 
 html body[data-atlas-media] .pictures .gallery-collection-title {
-  margin: 0 0 -6px;
+  margin: 0;
 }
 
 html body[data-atlas-media] .pictures .picture-card + .gallery-collection-title {
-  margin-top: clamp(12px, 2vw, 24px);
+  margin-top: clamp(4px, 1vw, 12px);
+  padding-top: clamp(16px, 2vw, 26px);
 }
 
 html body[data-atlas-media] .pictures .gallery-grid .card-caption {
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0 8px;
-  padding-block-start: 8px;
+  gap: 8px 12px;
+  padding: clamp(12px, 1.2vw, 16px);
 }
 
-html body[data-atlas-media] .pictures .gallery-grid .picture-card--feature,
-html body[data-atlas-media] .pictures [data-gallery-group="skyline"] + .picture-card {
-  grid-column: 1 / -1;
-}
-
-@media (min-width: 900px) {
+@media (min-width: 1150px) {
   html body[data-atlas-media] .pictures .gallery-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
 
-  html body[data-atlas-media] .pictures .gallery-grid .picture-card--feature {
-    grid-column: span 2;
-    grid-row: span 2;
+@media (min-width: 741px) {
+  html body[data-atlas-media] .pictures [data-gallery-group="skyline"] + .picture-card {
+    grid-column: 1 / -1;
+    max-width: 68rem;
   }
 }

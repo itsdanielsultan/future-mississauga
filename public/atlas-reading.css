@@ -26,11 +26,10 @@ html body #main.publication {
 #main.publication .recent-updates { width: 100%; max-width: none; margin: 0; padding: 0; color: inherit; font: inherit; }
 #main.publication .publication-heading {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(15rem,.65fr);
-  align-items: end;
-  gap: 24px var(--publication-space);
-  margin: 0 0 var(--publication-space);
-  padding: 0 0 clamp(24px,3vw,44px);
+  grid-template-columns: minmax(0,1fr);
+  gap: 8px;
+  margin: 0 0 clamp(20px,2.5vw,36px);
+  padding: 0 0 clamp(16px,2vw,30px);
   border: 0;
   border-block-end: 1px solid var(--publication-ink);
   height: auto;

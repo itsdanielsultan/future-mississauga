@@ -54,7 +54,7 @@
 #main .journal-card > .journal-arrow { grid-column:3; }
 #main .journal-month:first-child .journal-day:first-child > .journal-card {
   display:grid;
-  grid-template-columns:minmax(0, 1fr) minmax(0, 1.2fr) 20px;
+  grid-template-columns:minmax(0, 1fr) minmax(0, .85fr) 20px;
   grid-template-rows:auto 1fr;
   align-items:start;
   gap:8px clamp(14px, 2.3vw, 30px);
@@ -80,6 +80,7 @@
   grid-area:1 / 2 / 3 / 3;
   width:100%;
   height:auto;
+  max-height:260px;
   aspect-ratio:8 / 5;
   object-fit:contain;
   border-radius:6px;
@@ -138,7 +139,7 @@
 @media (max-width: 740px) {
   #main.journal-index .journal-layout { grid-template-columns:minmax(0, 1fr); gap:20px; }
   #main .journal-day { scroll-margin-block-start: 70px; }
-  #main .journal-card { grid-template-columns:minmax(0,1fr) 20px; gap:4px 12px; padding:12px 4px; }
+  #main .journal-card { grid-template-columns:minmax(0,1fr) 20px; gap:4px 12px; padding:12px; }
   #main .journal-card time { grid-column:1; }
   #main .journal-card-copy { grid-column:1; }
   #main .journal-card > .journal-arrow { grid-column:2; grid-row:1 / 3; }
@@ -152,6 +153,7 @@
   #main .journal-month:first-child .journal-day:first-child > .journal-card .journal-thumb {
     grid-area:3 / 1 / 4 / 3;
     margin-block-start:4px;
+    max-height:176px;
   }
   #main .journal-month:first-child .journal-day:first-child > .journal-card > .journal-arrow { grid-column:2; }
 }

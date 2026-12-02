@@ -1,4 +1,4 @@
-import {setPairImage} from './compare-frames.js';
+import {setPairImage} from './compare-frames.js?v=20261201-render-pairs';
 import {syncComparisonLinks} from './skyline-scenarios.js?v=20261120-player2';
 import {legacyStageHome} from './skyline-route.js';
 import {bindComparison} from './comparison.js?v=20261023-usability1';

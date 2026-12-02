@@ -52,6 +52,10 @@ export function serveMedia(files, currentAtlasPath, publishedMedia = {}, staticP
       if (!['GET','HEAD'].includes(request.method)) return new Response(null, {status:405,headers:{Allow:'GET, HEAD'}});
       const etag = '"' + file.key + '"';
       const headers = new Headers({'Content-Type':file.type,'Accept-Ranges':'bytes','ETag':etag,'Cache-Control':digest ? 'public, max-age=31536000, immutable' : 'public, max-age=3600, must-revalidate','Content-Length':String(file.bytes)});
+      const printName = /^\/gallery\/edition-\d{8}\/originals\/((?:wide|portraits)-[a-z0-9-]+-print\.png)$/.exec(path)?.[1];
+      if (printName && file.type === 'image/png') {
+        headers.set('Content-Disposition', 'attachment; filename="' + printName + '"');
+      }
       const match = request.headers.get('If-None-Match');
       if (match && match.split(',').some(v => ['*',etag].includes(v.trim().replace(/^W\//,'')))) {
         headers.delete('Content-Length');

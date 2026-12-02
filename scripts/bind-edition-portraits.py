@@ -5,7 +5,11 @@ from html import escape, unescape
 from pathlib import Path
 
 public = Path(__file__).resolve().parents[1] / "public"
-plates = {p["id"]: p for p in json.loads((public / "data/city-plates-20261121.json").read_text())["plates"]}
+gallery = (public / "gallery.html").read_text()
+grid = re.search(r'<div\b(?=[^>]*\bid="galleryGrid")(?=[^>]*\bdata-edition="(\d{8})")[^>]*>', gallery)
+if not grid:
+    raise ValueError("Gallery does not specify its dated plate catalogue")
+plates = {p["id"]: p for p in json.loads((public / f"data/city-plates-{grid[1]}.json").read_text())["plates"]}
 page = public / "social.html"
 
 def bind(card):
@@ -39,12 +43,19 @@ def bind(card):
     summary = '<div class="card-copy media-caption"><h3>' + escape(primary) + '</h3><span class="media-caption__scenario">' + escape(detail) + '</span></div>'
     markup = re.sub(r'<div class="card-copy[^"]*">.*?</div>',lambda _: summary,markup,count=1)
     markup = re.sub(r'aria-label="Preview [^"]+"', 'aria-label="' + escape("Preview " + title) + '"', markup, count=1)
-    markup = re.sub(r'aria-label="Download [^"]+"', 'aria-label="' + escape("Download " + title + " PNG") + '"', markup, count=1)
     edge = max(download["width"], download["height"])
     # Match the gallery's half-K display. The tooltip always gives exact pixels.
     size = f"{int(edge / 512 + .5) / 2:g}K" if edge >= 1024 else f"{edge} px"
-    markup = re.sub(r' data-resolution="[^"]*"', '', markup, count=1)
-    markup = re.sub(r'title="Download [^"]+"', f'data-resolution="{size}" title="Download signed PNG ({download["width"]} × {download["height"]})"', markup, count=1)
+    file_label = f"{size} PNG"
+    def download_link(match):
+        attrs = re.sub(r' (?:aria-label|title|data-resolution|data-size)="[^"]*"', '', match[1])
+        icon = match[2].split('</svg>', 1)[0] + '</svg>'
+        description = escape(f"Download {file_label} · {title}")
+        dimensions = f'{download["width"]} × {download["height"]}'
+        return (f'{attrs} aria-label="{description}" data-resolution="{size}"'
+                f' title="Download {file_label} ({dimensions})">{icon}'
+                f'<span class="image-download__label">{file_label}</span></a>')
+    markup = re.sub(r'(<a class="save ui-button"[^>]*)>(.*?)</a>', download_link, markup, count=1, flags=re.S)
     markup = markup.replace('href="https://futuremississauga.com/sources.html"', 'href="sources.html"')
 
     def picture(tag):

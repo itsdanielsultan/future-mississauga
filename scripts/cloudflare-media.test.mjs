@@ -26,6 +26,29 @@ test('changed range validators get a full response with the original public cont
  const m=mock(),r=await m.fetch(undefined,{headers:{range:'bytes=1-2','if-range':'"earlier"'}});assert.equal(r.status,200);assert.equal(r.headers.get('content-type'),'application/pdf');assert.equal(await r.text(),'abcdef');assert.equal(m.calls.length,1);
 });
 
+test('dated signed originals download by name on complete, partial and HEAD responses', async () => {
+  const name = 'wide-port-credit-future-print.png';
+  const path = '/gallery/edition-20261121/originals/' + name;
+  const home = '/gallery/edition-20261121/originals/home-downtown-future-print.png';
+  const key = 'c'.repeat(64);
+  const print = {key, bytes: 6, type: 'image/png'};
+  const handler = serveMedia({[path]: print, [home]: print});
+  const env = {MEDIA: {get: async (_, {range} = {}) => ({
+    size: 6,
+    body: range ? 'abcdef'.slice(range.offset, range.offset + range.length) : 'abcdef'
+  })}};
+  const request = (path, options) => handler.fetch(new Request('https://preview.test' + path, options), env);
+  for (const [options, status, body] of [[undefined, 200, 'abcdef'], [{method:'HEAD'}, 200, ''],
+    [{headers:{Range:'bytes=2-4'}}, 206, 'cde']]) {
+    const response = await request(path, options);
+    assert.equal(response.status, status);
+    assert.equal(response.headers.get('Content-Disposition'), 'attachment; filename="' + name + '"');
+    assert.equal(await response.text(), body);
+  }
+  assert.equal((await request('/media/sha256/' + key)).headers.get('Content-Disposition'), null);
+  assert.equal((await request(home)).headers.get('Content-Disposition'), null);
+});
+
 test('the undated atlas follows the current edition while dated links retain their original bytes', async () => {
   const old = '/downloads/Future-Mississauga-Atlas.pdf';
   const latest = `/downloads/edition-${artworkEdition}/Mississauga-Atlas.pdf`;

@@ -1,4 +1,4 @@
-import {activeArtworkEdition} from './active-artwork-edition.mjs';
+import {activeArtworkEdition,galleryPlateEdition} from './active-artwork-edition.mjs';
 import {validateAuthoredBuildingArtwork} from './validate-authored-building-artwork.mjs';
 import {DOWNTOWN_CURRENT_MANIFEST_SHA256} from '../public/downtown-current-media-policy.js';
 import {MEADOWVALE_MANIFEST_SHA256,MEADOWVALE_IDENTITIES} from '../public/meadowvale-media-policy.js';
@@ -175,7 +175,45 @@ export async function validateRefinedPictureStructure(site){
  const meadowvale=JSON.parse(meadowvaleText);assert.deepEqual(meadowvale.images.map(row=>row.identity).sort(),[...MEADOWVALE_IDENTITIES].sort());
  const coveragePortraits=[...coverage.images,...eastCredit.images,...meadowvale.images].map(row=>normalizeCleanMedia(row,'https://futuremississauga.com/',{coverage:true})).filter(row=>row.kind==='portraits');
  const publishedEdition=activeArtworkEdition(site);
- const plateEdition=await load(site,'data/city-plates-'+publishedEdition+'.json');
+ const gallery=await readFile(join(site,'gallery.html'),'utf8');
+ const galleryEdition=galleryPlateEdition(gallery);
+ const plateEdition=await load(site,'data/city-plates-'+galleryEdition+'.json');
+ const priorEdition=galleryEdition===publishedEdition
+   ? null : await load(site,'data/city-plates-'+publishedEdition+'.json');
+ const previousById=new Map((priorEdition?.plates || []).map(plate => [plate.id, plate]));
+ if (priorEdition) {
+   assert.deepEqual(plateEdition.plates.map(plate=>plate.id).sort(),
+     [...previousById.keys()].sort(), 'Gallery edition must preserve all registered identities');
+   const roles=['displayMaster','download','signedPreview','signedThumbnail','signedMaster','cleanPreview','cleanThumbnail'];
+   for (const plate of plateEdition.plates) {
+     const old=previousById.get(plate.id);
+     if (plate.download.url===old.download.url) {
+       assert.deepEqual(plate,old,plate.id+' must keep its exact previous record');
+       continue;
+     }
+     const prefix='gallery/edition-'+galleryEdition+'/';
+     assert.deepEqual(plate.download.dimensions,old.download.dimensions,plate.id+' native pixel size');
+     assert.equal(plate.sourceSceneSHA256.length,64,plate.id+' source scene proof');
+     assert.equal(plate.sourceSHA256.length,64,plate.id+' native image proof');
+     assert(plate.newNativeRender,plate.id+' requires a native render');
+     for (const credit of old.attribution.requiredModelCredits) {
+       assert(plate.attribution.requiredModelCredits.includes(credit),plate.id+' preserves required model credits');
+     }
+     for (const role of roles) {
+       const item=plate[role];
+       assert(item?.url.startsWith(prefix)&&!item.url.includes('..'),plate.id+' consistent new '+role);
+       const original=await readFile(join(site,item.url));
+       assert.equal(original.length,item.bytes,plate.id+' '+role+' size');
+       assert.equal(sha(original),item.sha256,plate.id+' '+role+' hash');
+       if (role==='download') {
+         assert(original.includes(Buffer.from('Daniel Sultan / Future Mississauga')),plate.id+' signed PNG author');
+         for (const credit of plate.attribution.requiredModelCredits) {
+           assert(original.includes(Buffer.from(credit)),plate.id+' PNG model credit');
+         }
+       }
+     }
+   }
+ }
  const portraits = new Map(plateEdition.plates.filter(p => p.id.startsWith('portraits/')).map(p => [p.id,p]));
  async function validatePortrait(row) {
    const id = 'portraits/' + row.file;
@@ -186,8 +224,10 @@ export async function validateRefinedPictureStructure(site){
    const small=plate.signedThumbnail || {url:plate.thumbnail,width:512};
    const large=plate.signedPreview || {url:plate.webImage,width:plate.width,height:plate.height};
    const verified=[plate.displayMaster,plate.download,plate.signedMaster,plate.signedThumbnail,plate.signedPreview].filter(Boolean);
+   const carriedForward=previousById.get(id)?.download.url===plate.download.url;
+   const portraitEdition=carriedForward ? publishedEdition : galleryEdition;
    for (const item of verified) {
-     assert(item.url.startsWith('gallery/edition-'+publishedEdition+'/') && /\/(originals|signed)\/[\w-]+\.(?:png|webp)$/.test(item.url), id+' local published artwork');
+     assert(item.url.startsWith('gallery/edition-'+portraitEdition+'/') && /\/(originals|signed)\/[\w-]+\.(?:png|webp)$/.test(item.url), id+' local published artwork');
      const bytes=await readFile(join(site,item.url));
      assert.equal(bytes.length,item.bytes,id+' byte size');
      assert.equal(sha(bytes),item.sha256,id+' published bytes');
@@ -216,7 +256,13 @@ export async function validateRefinedPictureStructure(site){
    assert(download?.includes('href="'+plate.download.url+'"') && /\sdownload(?:\s|=|>)/.test(download),id+' downloads credited original');
    const credit=imageAttribution(row);
    assert.equal(plate.attribution.openStreetMap,Boolean(credit.openStreetMap),id+' mapping credit');
-   assert.deepEqual(plate.attribution.requiredModelCredits,row.caption.requiredModelCredits,id+' model credits');
+   if (portraitEdition===publishedEdition) {
+     assert.deepEqual(plate.attribution.requiredModelCredits,row.caption.requiredModelCredits,id+' model credits');
+   } else {
+     for (const required of row.caption.requiredModelCredits) {
+       assert(plate.attribution.requiredModelCredits.includes(required),id+' retains model credit');
+     }
+   }
  }
  assert.equal(articles.length,24+coveragePortraits.length);
  for(const row of coveragePortraits) await validatePortrait(row);

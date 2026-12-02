@@ -45,7 +45,16 @@ html[data-update-edition="notes"] #project-timeline,
   #main .timeline-month li {grid-template-columns:54px 1fr; gap:12px}
 }
 
-#main .creator-heading {display:flex;align-items:center;gap:clamp(16px,3vw,32px)}
+#main.project-desk .publication-heading.creator-heading {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:clamp(16px,3vw,32px);
+  padding-bottom:clamp(20px,2.5vw,36px);
+  margin-bottom:clamp(20px,2.5vw,36px);
+}
+#main.project-desk .creator-heading h1 { text-wrap:wrap; }
+#main.project-desk .creator-heading p { margin-top:8px; }
 #main .creator-heading > img {width:clamp(64px,8vw,96px);height:auto;border-radius:50%;aspect-ratio:1;flex:none}
 #main .creator-heading p {max-width:54ch}
 #main .desk-card,#main .desk-plate {background:#f7f7f3}

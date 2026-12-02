@@ -13,3 +13,10 @@ export function activeArtworkEdition(site=fileURLToPath(new URL('../public/',imp
   assert.equal(shares.index.url,'gallery/edition-'+date+'/share/index.jpg');
   return date;
 }
+
+// Active plate assets can advance independently of the social-share/Atlas cover.
+export function galleryPlateEdition(html) {
+  const grid = /<div\b(?=[^>]*\bid="galleryGrid")(?=[^>]*\bdata-edition="(\d{8})")[^>]*>/.exec(html);
+  assert(grid, 'Gallery must identify its dated plate catalogue');
+  return grid[1];
+}
