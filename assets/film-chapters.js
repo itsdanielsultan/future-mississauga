@@ -13,6 +13,7 @@ if (player && chapters) {
   const pictures = document.querySelector('.film-fallback a');
   let pending = null;
   let selectedChapter;
+  let bufferingForSeek = false;
 
   function markStage() {
     const active = buttons.filter(button => Number(button.dataset.second) <= (pending ?? player.currentTime)).at(-1);
@@ -32,11 +33,12 @@ if (player && chapters) {
     }
     if (Number.isFinite(player.duration)) {
       const time = second => Math.floor(second / 60) + ':' + String(Math.floor(second % 60)).padStart(2, '0');
+      const position = pending ?? player.currentTime;
       scrub.max = player.duration;
-      scrub.value = player.currentTime;
-      clock.textContent = time(player.currentTime) + ' / ' + time(player.duration);
-      scrub.setAttribute('aria-valuetext', time(player.currentTime) + ' of ' + time(player.duration));
-      scrub.style.setProperty('--played', (100 * player.currentTime / player.duration) + '%');
+      scrub.value = position;
+      clock.textContent = time(position) + ' / ' + time(player.duration);
+      scrub.setAttribute('aria-valuetext', time(position) + ' of ' + time(player.duration));
+      scrub.style.setProperty('--played', (100 * position / player.duration) + '%');
     }
   }
   function markPlayback() {
@@ -64,27 +66,49 @@ if (player && chapters) {
   function seek() {
     if (pending === null || !Number.isFinite(player.duration)) return;
     const second = Math.max(0, Math.min(pending, player.duration));
+    const ranges = player.seekable;
+    const seekable = Array.from({length: ranges.length}, (_, index) =>
+      second >= ranges.start(index) && second <= ranges.end(index)).some(Boolean);
+    if (second > 0 && !seekable && !player.currentSrc.startsWith('blob:')) {
+      if (bufferingForSeek) return;
+      bufferingForSeek = true;
+      // A full HTTP 200 response can play while exposing no usable seek range.
+      // Load the short film as a local Blob only when a seek needs it.
+      fetch(player.currentSrc).then(response => {
+        if (!response.ok) throw new Error('The film could not be loaded for seeking.');
+        return response.blob();
+      }).then(blob => {
+        const resume = !player.paused && !player.ended;
+        if (resume) player.addEventListener('loadedmetadata', () => player.play().catch(markPlayback), {once:true});
+        player.src = URL.createObjectURL(blob);
+      }).catch(() => {
+        bufferingForSeek = false;
+        pending = null;
+        markStage();
+      });
+      return;
+    }
     pending = null;
     player.currentTime = second;
     markStage();
+  }
+  function chooseFrame(second) {
+    pending = second;
+    markStage();
+    seek();
   }
   function restore() {
     const url = address();
     syncComparisonLinks(document, url);
     const selected = buttons.find(button => button.dataset.scenario === url.searchParams.get('stage'));
     const value = Number(url.searchParams.get('t') ?? selected?.dataset.second ?? 0);
-    pending = Number.isFinite(value) ? value : 0;
-    seek();
+    chooseFrame(Number.isFinite(value) ? value : 0);
   }
-  for (const button of buttons) button.addEventListener('click', () => {
-    pending = Number(button.dataset.second);
-    seek();
-  });
+  for (const button of buttons) button.addEventListener('click', () => chooseFrame(Number(button.dataset.second)));
   play.addEventListener('click', togglePlayback);
   player.addEventListener('click', () => { if (!player.controls) togglePlayback(); });
   scrub.addEventListener('input', () => {
-    if (Number.isFinite(player.duration)) player.currentTime = Number(scrub.value);
-    markStage();
+    if (Number.isFinite(player.duration)) chooseFrame(Number(scrub.value));
   });
   for (const event of ['play', 'pause', 'ended']) player.addEventListener(event, markPlayback);
   player.addEventListener('keydown', event => {
@@ -95,8 +119,8 @@ if (player && chapters) {
     } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       if (!Number.isFinite(player.duration)) return;
       event.preventDefault();
-      player.currentTime = Math.max(0, Math.min(player.duration,
-        player.currentTime + (event.key === 'ArrowLeft' ? -1 : 1)));
+      chooseFrame(Math.max(0, Math.min(player.duration,
+        (pending ?? player.currentTime) + (event.key === 'ArrowLeft' ? -1 : 1))));
     }
   });
   // Full-window playback works in embedded browsers that disallow native full screen.

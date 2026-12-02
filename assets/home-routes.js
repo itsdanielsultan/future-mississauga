@@ -132,6 +132,7 @@ window.addEventListener('DOMContentLoaded', () => {
     url.searchParams.set('scenario', 'future');
     url.searchParams.set('appearance', 'status');
     if (district === 'fairview') url.searchParams.set('context', 'fairview');
+    document.dispatchEvent(new CustomEvent('fm:section-link', {detail: url.href}));
     location.assign(url.href);
   });
 });

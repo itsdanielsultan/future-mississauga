@@ -1,10 +1,9 @@
-import {loadEditionPlates,editionPreview} from './edition-pictures.js';
+import {loadEditionPlates,pictureEditionCatalogue,editionPreview} from './edition-pictures.js?v=20261201-render-pins';
 import {createImagePreview,createResolvedPreview} from './image-preview.js?v=20261120-plates';
 import {mediaPreviewInfo} from './clean-media.js?v=20261113-design2';
 import {resolveMedia} from './media-on-demand.js';
 export function installSocialPreview(root=document){
  const preview=createImagePreview(),show=createResolvedPreview(preview);
- const plates = loadEditionPlates();
  for(const link of root.querySelectorAll('.social-grid .image-link')){
   const card=link.closest('article'),thumb=link.querySelector('img');
   const open=async(event,trigger)=>{
@@ -19,7 +18,7 @@ export function installSocialPreview(root=document){
    const scenario=card.dataset.plate?.match(/-(existing|construction|future)\.png$/)?.[1];
    const explore=scenario && card.dataset.district ? 'explore.html?'+new URLSearchParams({district:card.dataset.district,scenario,appearance:'status'}) : '';
    show({title:viewTitle,viewTitle,area,explore,src:card.dataset.displayUrl||link.href,download:card.querySelector('.save').href,preview:thumb.currentSrc||thumb.src,width:Number(card.dataset.displayWidth)||3240,height:Number(card.dataset.displayHeight)||4050,osm:card.dataset.osm!=='false'},async()=>{
-    const plate = (await plates).get(card.dataset.plate);
+    const plate = (await loadEditionPlates(pictureEditionCatalogue(link.href, link.baseURI))).get(card.dataset.plate);
     if (plate?.signedMaster) return editionPreview({title:area,viewTitle,area,explore,attribution:plate.attribution},plate);
     const row=await resolveMedia(card.dataset.originalThumb || thumb.src);
     const info = row ? {...mediaPreviewInfo({...row,viewTitle,area}),viewTitle,area} : null;

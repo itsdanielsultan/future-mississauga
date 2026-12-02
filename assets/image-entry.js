@@ -46,7 +46,7 @@
   }
   document.addEventListener('click', capture, true);
   function start() {
-    import('./image-experience.js?v=20261120-plates').then(() => {
+    import('./image-experience.js?v=20261201-render-pins').then(() => {
       document.removeEventListener('click', capture, true);
       const trigger = pending; pending = null;
       trigger?.removeAttribute('aria-busy');

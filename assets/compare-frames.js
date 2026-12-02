@@ -1,9 +1,12 @@
 import {editionPreview} from './edition-pictures.js';
 
+const refreshedAreas = new Set(["downtown", "port-credit", "lakeview"]);
+
 // Divider images keep the scene unobstructed. Every switch replaces all old
 // candidates, including the larger candidate left by another neighbourhood.
 export function setPairImage(image, area, name, state) {
-  const prefix = 'gallery/edition-20261121/';
+  const edition = refreshedAreas.has(area) ? '20261201' : '20261121';
+  const prefix = 'gallery/edition-' + edition + '/';
   const downtown = area === 'downtown';
   const file = 'wide-' + area + '-' + state + '.webp';
   const small = prefix + (downtown ? 'home-' + state + '-1200.webp' : 'thumbnails/' + file);

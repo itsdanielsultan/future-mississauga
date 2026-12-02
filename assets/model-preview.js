@@ -25,15 +25,10 @@ if (!view) {
   installBuildingCatalogue().catch(()=>{$('choiceStatus').textContent='The building catalogue could not load. Use the building studies or reference studies links above.';});
 } else {
   document.body.classList.add('model-selected');
-  const buildingLink = document.querySelector('.building-back');
   const profile = $('studyProfile');
   if ((profile.dataset.profiles || '').split(' ').includes(view.id)) {
     profile.href = 'building-' + view.id + '.html';
     profile.hidden = false;
-    if (buildingLink) {
-      buildingLink.href = profile.href;
-      buildingLink.textContent = '← Building, photos and location';
-    }
   }
   $('studyNotesLink').href = 'study-notes.html#model-' + encodeURIComponent(view.id);
   $('modelSelect').value = view.id; $('modelChooser').hidden = true; $('previewContent').hidden = false;
@@ -69,15 +64,6 @@ if (!view) {
         if (link.kind === 'study') addView(link.label, link.url);
       }
     }).catch(() => {});
-  if (document.referrer) {
-    const directory = new URL(document.referrer);
-    if (directory.origin === location.origin && directory.pathname === location.pathname && !directory.searchParams.has('model')) {
-      if (buildingLink) {
-        buildingLink.href = directory.href;
-        buildingLink.textContent = '← All buildings';
-      }
-    }
-  }
   addView('Before and after', view.comparisonURL);
   $('studySummary').textContent = view.summary; $('studyCredit').textContent = view.credit;
   configureStudyCredits(view);

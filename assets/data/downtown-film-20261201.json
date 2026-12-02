@@ -1,0 +1,60 @@
+{
+  "edition": "20261201",
+  "dimensions": [
+    1920,
+    1080
+  ],
+  "durationSeconds": 12,
+  "fps": 24,
+  "frameCount": 288,
+  "audioStreams": 0,
+  "historicalFilmPreserved": true,
+  "previousEdition": "20261121",
+  "frames": [
+    {
+      "scenario": "existing",
+      "startSeconds": 0,
+      "sourceImageSHA256": "412673d3f710dd61591360c2f8e7ca13b0f7c686cd6f3c7a09159586ae8a9ab9",
+      "sourceSceneSHA256": "0fd6691734b1e5e537292f717880f45fb1887ae73be22c125385bffa691f5fa4",
+      "presentationSHA256": "6784f6470c333468d1a23e08afe9b4b5e342d223244a769f3e885752ed34b4c3",
+      "renderedUTC": "2026-12-01T23:34:53.797110+00:00",
+      "signedImageURL": "gallery/edition-20261201/originals/wide-downtown-skyline-existing-print.png",
+      "signedImageSHA256": "0ad2228183d92daa60063c7ff8030cb440ce23b643dc18d27fae2cee0acee05f"
+    },
+    {
+      "scenario": "construction",
+      "startSeconds": 4,
+      "sourceImageSHA256": "37649019418124c4209989468c9337b77c998178b0ba1408a2cc8001c24ec6ad",
+      "sourceSceneSHA256": "0a417a5223db6c1d543f826a49aae8d0bcc4949261a96167ae854719ead3e9b5",
+      "presentationSHA256": "56d8a770072de9666e5529dc371ece611c46553dfdc43ffd84613a54de0eaa50",
+      "renderedUTC": "2026-12-01T23:40:05.489064+00:00",
+      "signedImageURL": "gallery/edition-20261201/originals/wide-downtown-skyline-construction-print.png",
+      "signedImageSHA256": "eb027261fa14505ea504746c1c492f8294456a26c62104f62726463ad17c72f6"
+    },
+    {
+      "scenario": "future",
+      "startSeconds": 8,
+      "sourceImageSHA256": "0669ec2a29dc18520efa8d5aadce72728272468f868daf7638394a8069409d0f",
+      "sourceSceneSHA256": "3d544484d736a756c1d98b10d4f4664841f6b3a51db10a7a3d01df57deb6a871",
+      "presentationSHA256": "043b08c3e1eafd264e48498bc5d1a4b648203518d786950d7836c65c2a60718e",
+      "renderedUTC": "2026-12-02T00:14:48.507893+00:00",
+      "signedImageURL": "gallery/edition-20261201/originals/wide-downtown-skyline-future-print.png",
+      "signedImageSHA256": "b9bff0e663c0ebc73dd9baaf2e1414eaa5ee561f62e4df04c058a8bd285b3954"
+    }
+  ],
+  "film": {
+    "url": "gallery/edition-20261201/Downtown-film.mp4",
+    "bytes": 1643483,
+    "sha256": "a80d45509b0972952aaf951d77b97780f9446b4713614fd9b4220c2f055b3ca2"
+  },
+  "poster": {
+    "url": "gallery/edition-20261201/Downtown-film-poster.webp",
+    "bytes": 425722,
+    "sha256": "a7ec2af64519b950e09990c226c040cabc14bef0f37a80b79c7582f73ab1ee86"
+  },
+  "credits": {
+    "url": "gallery/edition-20261201/Downtown-film-credits.txt",
+    "bytes": 2600,
+    "sha256": "c7f370f69ea430d0f89722a4cd2a71581b227c713b781c4a8e1a3c977f98c390"
+  }
+}
