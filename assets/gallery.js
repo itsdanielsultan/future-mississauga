@@ -1,4 +1,4 @@
-import {loadEditionPlates,editionPreview,plateCaption} from './edition-pictures.js';
+import {loadEditionPlates,pictureCatalogueForEdition,editionPreview,plateCaption} from './edition-pictures.js?v=20261201-supplement';
 import {createImagePreview} from './image-preview.js?v=20261120-plates';
 import {filterGallery} from './gallery-catalogue.js?v=20261113-design2';
 
@@ -89,7 +89,7 @@ window.addEventListener('fm:media-ready',alignHash);
 $('.gallery-filters').hidden=false;
 restore();alignHash();
 
-const edition = await loadEditionPlates('data/city-plates-'+grid.dataset.edition+'.json');
+const edition = await loadEditionPlates(pictureCatalogueForEdition(grid.dataset.edition));
 if (!cards.length || cards.some(row=>!edition.get('wide/'+row.file)?.signedMaster)) throw Error('Current gallery previews unavailable');
 const preview = createImagePreview({views:true});
 function showCard(row) {

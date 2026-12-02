@@ -1,11 +1,17 @@
 // The comparison tools need the unlabelled scene. Picture galleries display the
 // signed edition, including its byline, at every resolution.
 const editions = new Map();
+export function pictureCatalogueForEdition(edition) {
+  const configured = globalThis.document?.querySelector('main[data-plate-catalogue]')?.dataset.plateCatalogue;
+  const match = /^data\/city-plates-(\d{8})(?:-[a-z0-9-]+)?\.json$/.exec(configured ?? '');
+  return match?.[1] === edition ? match[0] : `data/city-plates-${edition}.json`;
+}
+
 export function pictureEditionCatalogue(href, pageURL) {
   const page = new URL(pageURL);
   const target = new URL(href, page);
   const edition = target.origin === page.origin && /\/gallery\/edition-(\d{8})\//.exec(target.pathname)?.[1];
-  return edition ? `data/city-plates-${edition}.json` : 'data/city-plates-20261121.json';
+  return pictureCatalogueForEdition(edition || '20261121');
 }
 
 export function loadEditionPlates(source = 'data/city-plates-20261121.json') {

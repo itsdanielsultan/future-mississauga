@@ -30,7 +30,7 @@
     return button;
   }
   function start() {
-    import('./gallery.js?v=20261120-plates').then(() => {
+    import('./gallery.js?v=20261201-supplement').then(() => {
       const button = finish();
       if (button?.isConnected) button.click();
     }).catch(() => {
