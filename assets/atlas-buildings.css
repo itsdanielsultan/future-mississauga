@@ -508,7 +508,7 @@ html body.building-pages main#main :is(.building-intro,.reference-intro) {
 }
 html body.building-pages:not(.model-selected) main#main .intro,
 html body.building-pages main#main :is(.building-intro,.reference-intro) {
-  margin:0 0 24px; padding:0; border:0;
+  margin:0 0 16px; padding:0; border:0;
 }
 html body.building-pages:not(.model-selected) main#main :is(.building-intro-copy,.reference-intro-copy,.subtitle) {
   grid-column:1; grid-row:auto; max-width:74ch; margin:0; padding:0; align-self:start;
@@ -581,12 +581,12 @@ html body.building-pages main#main .revision-edition + .image-pair {margin-top:0
 /* The shared directory controls stay in reach while the full collection is in view. */
 html body.building-pages main#main .building-formats {
   position:sticky; top:calc(var(--site-header-height,64px) + 4px); z-index:5;
-  align-self:start; justify-self:start; margin:0 0 24px; background:var(--switch-tray,#eeefec);
+  align-self:start; justify-self:start; margin:0 0 18px; background:var(--switch-tray,#eeefec);
 }
 html body.building-pages main#main .building-formats a {min-height:var(--control-size,44px);white-space:nowrap;}
 html body.building-pages #modelChooser:not([hidden]) {
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"filters count" "cards cards";
-  gap:24px;align-items:end;
+  gap:16px;align-items:end;
 }
 html body.building-pages #modelChooser .building-filters,
 html body.building-pages main#main .study-browser {
@@ -599,7 +599,7 @@ html body.building-pages #modelChooser .building-filters label:first-child,
 html body.building-pages main#main .study-browser label:first-child {flex:1 1 230px;max-width:350px;}
 html body.building-pages #modelChooser #choiceStatus,
 html body.building-pages main#main .study-browser [role="status"] {
-  margin:0 0 11px auto;padding:0;color:var(--study-muted);font:500 15px/1.4 var(--face);text-align:end;
+  margin:0 0 11px auto;padding:0;color:var(--study-muted);font:500 15px/1.4 var(--face);text-align:end;white-space:nowrap;
 }
 html body.building-pages main:is(.render-main,.review-main) {display:block;}
 html body.building-pages main#main .study-list {
@@ -645,7 +645,7 @@ html body.building-pages #previewLinks .building-card .building-card-link {heigh
   html body.building-pages #previewLinks {--catalogue-tracks:repeat(3,minmax(0,1fr));}
 }
 @media(max-width:700px) {
-  html body.building-pages:not(.model-selected) main#main :is(.building-intro-copy p,.reference-intro-copy p,.subtitle) {font-size:16px;min-height:3lh;}
+  html body.building-pages:not(.model-selected) main#main :is(.building-intro-copy p,.reference-intro-copy p,.subtitle) {font-size:16px;}
   html body.building-pages #modelChooser:not([hidden]) {grid-template-columns:minmax(0,1fr);grid-template-areas:"filters" "count" "cards";gap:14px;}
   html body.building-pages #modelChooser .building-filters,
   html body.building-pages main#main .study-browser {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
@@ -664,7 +664,7 @@ html body.building-pages #previewLinks .building-card .building-card-link {heigh
   html body.building-pages main#main .building-card .building-card-link :is(h2,h3,h4) {margin-block:10px;padding-inline:10px;}
 }
 @media(max-width:520px) {
-  html body.building-pages main#main .building-formats {display:grid;grid-template-columns:auto auto auto;justify-content:stretch;width:fit-content;max-width:100%;}
+  html body.building-pages main#main .building-formats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;width:100%;}
   html body.building-pages main#main .building-formats a {min-width:0;padding-inline:6px;white-space:normal;text-align:center;justify-content:center;line-height:1.25;}
 }
 

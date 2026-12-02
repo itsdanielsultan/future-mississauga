@@ -26,7 +26,7 @@ html body[data-atlas-media] main #comparisonDistrict {
   display:block; flex:1; width:auto; min-width:0; max-width:none; height:44px; min-height:44px;
   line-height:42px; padding-block:0; padding-inline:12px 38px;
 }
-.comparison-caption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0 12px; margin-top:8px; }
+.comparison-caption { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; margin-top:8px; }
 html body[data-atlas-media] main .comparison-caption .compare-credit {
   margin:0; color:var(--wall-muted,var(--muted)); font:450 15px/1.45 var(--face);
 }
@@ -36,11 +36,14 @@ html body[data-atlas-media] main .comparison-caption .place-destinations {
 html body[data-atlas-media] .screening-video {
   display:block; aspect-ratio:16/9; width:100%; height:auto; max-height:none; background:#212321; border-radius:10px 10px 0 0;
 }
-@media(min-width:741px) {
-  /* Keep the signature, playback strip and three chapters visible together. */
-  html body[data-atlas-media] .screening:not(:fullscreen):not(.full-window) {
-    width:min(100%,max(34rem,calc((100svh - 365px) * 16 / 9))); margin-inline:auto;
-  }
+/* Align the compare picker, signed picture and film with their page heading. */
+html body[data-atlas-media] .media-room :is([data-compare-panel="pair"],.screening:not(:fullscreen):not(.full-window)) {
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: 0;
+}
+html body[data-atlas-media] .screening:not(:fullscreen):not(.full-window) {
+  margin-block-start: clamp(16px, 2vw, 24px);
 }
 html body[data-atlas-media] .screening .film-controls:not([hidden]) {
   display:flex; align-items:center; gap:12px; margin:0; padding:3px 8px; border:1px solid var(--wall-line);
@@ -94,6 +97,8 @@ html body[data-atlas-media] .screening:is(.full-window,:fullscreen) figcaption {
   html body[data-atlas-media] .screening .film-controls:not([hidden]) { gap:8px; padding:2px 4px; }
   html body[data-atlas-media] .film-chapters button { padding:6px 4px; text-align:center; font-size:14px; }
   html body[data-atlas-media] .chapter-time { display:none; }
+  html body[data-atlas-media] .compare-tools .compare-place { width:100%; }
+  html body[data-atlas-media] main #comparisonDistrict { padding-inline-end:32px; }
 }
 
 .previous-skyline:not(:target) {display:none;}

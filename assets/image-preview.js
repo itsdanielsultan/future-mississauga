@@ -107,14 +107,14 @@ export function createImagePreview({views = false} = {}) {
     <button type="button" class="media-preview__close ui-button" aria-label="Close picture" data-variant="ghost" data-size="icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
     <div class="media-preview__toolbar">
      <div class="media-preview__browse" role="group" aria-label="Browse pictures" hidden><button type="button" class="ui-button" data-browse="-1" data-variant="ghost" data-size="icon" aria-label="Previous picture">←</button><button type="button" class="ui-button" data-browse="1" data-variant="ghost" data-size="icon" aria-label="Next picture">→</button></div>
-     <label class="media-preview__view" ${views?'':'hidden'}>View <select class="ui-select" aria-label="Picture view"></select></label>
+     <label class="media-preview__view" ${views?'':'hidden'}><span class="media-preview__view-label">View</span><select class="ui-select" aria-label="Picture view"></select></label>
      <div class="media-preview__zoom" role="group" aria-label="Image zoom">
       <button type="button" class="ui-button" data-zoom="out" data-variant="ghost" data-size="icon" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14"/></svg></button>
       <button type="button" class="ui-button" data-zoom="in" data-variant="ghost" data-size="icon" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
       <button type="button" class="ui-button" data-zoom="fit" data-variant="ghost" aria-label="Fit image">Fit</button>
       <output class="media-preview__scale" aria-live="polite"></output>
      </div>
-     <a class="media-preview__download ui-button" download data-variant="outline" data-size="icon" aria-label="Download image" title="Download image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg></a>
+     <a class="media-preview__download image-download ui-button" download hidden data-variant="outline"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg><span class="image-download__label"><span class="image-download__verb">Download </span><span class="image-download__format"></span></span></a>
     </div>
     <div class="media-preview__stage" tabindex="0" role="group" aria-label="Image preview" aria-busy="true"><img alt="" draggable="false"><p class="media-preview__status" role="status" hidden></p></div>
     <footer class="media-preview__footer"><div class="media-preview__identity"></div><a class="media-preview__explore" hidden>View in city map</a><span class="media-preview__credits"></span></footer>
@@ -169,8 +169,13 @@ export function createImagePreview({views = false} = {}) {
       download.href=assetURL(info.download);
       download.download=new URL(info.download,location.href).pathname.split('/').pop();
       const format=download.download.split('.').pop().toUpperCase();
-      const label=['PNG','JPG','JPEG','SVG','AVIF','WEBP'].includes(format)?'Download '+format:'Download image';
-      download.setAttribute('aria-label',label);download.title=info.downloadDimensions?label+' ('+info.downloadDimensions+')':label;
+      const fileType=['PNG','JPG','JPEG','SVG','AVIF','WEBP'].includes(format)?format:'image';
+      const formatLabel=[info.resolution,fileType].filter(Boolean).join(' ');
+      const label='Download '+formatLabel;
+      download.querySelector('.image-download__format').textContent=formatLabel;
+      download.classList.toggle('image-download--sized',Boolean(info.resolution));
+      download.setAttribute('aria-label',label);
+      download.title=info.downloadDimensions?label+' ('+info.downloadDimensions+')':label;
     } else {
       download.removeAttribute('href');
     }
@@ -182,8 +187,6 @@ export function createImagePreview({views = false} = {}) {
     dialog.querySelector('.media-preview__footer').hidden=explore.hidden && credits.hidden && identity.hidden;
     if(info.creditsInImage)image.setAttribute('aria-description',Array.from(credits.children,child => child.textContent.replace(/[.\s]+$/,'')).join('. '));
     else image.removeAttribute('aria-description');
-    if(info.resolution)download.dataset.resolution=info.resolution;
-    else delete download.dataset.resolution;
     dialog.classList.toggle('media-preview--portrait',info.height>info.width);
     dialog.style.setProperty('--media-aspect',String((info.width||1200)/(info.height||750))); 
     image.alt=info.alt||info.title||'Picture';image.width=info.width||1200;image.height=info.height||750;

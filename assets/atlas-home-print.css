@@ -1,5 +1,5 @@
 /* The Downtown print opens the page at its full, uncropped aspect ratio. */
-.city-home { --home-space:clamp(40px,5vw,72px); --home-grid-gap:clamp(12px,1.6vw,24px); }
+.city-home { --home-space:var(--section); --home-grid-gap:clamp(12px,1.6vw,24px); }
 html:root .city-home main .city-introduction { display:block; }
 html:root .city-home .city-intro-copy {
   display:flex; align-items:center; justify-content:space-between; gap:16px 32px;
@@ -12,7 +12,7 @@ html:root .city-home .home-title-group p { max-width:60ch; margin:10px 0 0; font
 .home-creator strong { color:var(--ink); font-weight:550; }
 html:root .city-home .city-plate .plate-open { border:1px solid var(--line); border-radius:10px; background:var(--surface,#fff); }
 html:root .city-home .city-plate .plate-open img { display:block; width:100%; height:auto; max-height:none; aspect-ratio:8/5; object-fit:contain; }
-html:root .city-home .city-plate figcaption { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; padding:10px 0; }
+html:root .city-home .city-plate figcaption { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; padding:4px 0; }
 html:root .city-home .city-plate figcaption > div { display:flex; align-items:center; gap:4px; }
 html:root .city-home .city-plate figcaption a { min-height:44px; padding:6px 10px; }
 html:root .city-home .city-plate figcaption a:is(:hover,:focus-visible),
@@ -92,7 +92,7 @@ html:has(body.city-home) { scroll-behavior:auto; }
   .home-news-list { grid-template-columns:minmax(0,1fr); }
 }
 @media(max-width:500px){
-  .city-home .picks-list { gap:6px; }
+  .city-home .picks-list { gap:8px; }
   html:root .city-home .pick { padding:10px; gap:6px; min-height:52px; }
   .pick img { display:none; }
   .pick strong { font-size:15px; }

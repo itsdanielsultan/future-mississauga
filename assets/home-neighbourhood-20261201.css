@@ -30,6 +30,7 @@ html:root .city-home .city-plate figcaption > div { margin-inline-start: auto; }
   }
   .city-home .home-plate-controls .home-plate-switch button {
     min-width: 0;
+    white-space: normal;
     padding: 5px 4px;
     font-size: 14px;
   }
@@ -39,7 +40,7 @@ html:root .city-home .city-plate figcaption > div { margin-inline-start: auto; }
   display: grid;
   gap: 5px;
   width: min(100%, 350px);
-  margin: 0 0 2px;
+  margin: 0;
   color: var(--muted);
   font: 500 15px/1.4 var(--face);
 }

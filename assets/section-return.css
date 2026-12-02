@@ -1,0 +1,46 @@
+.site-return {
+  width: 100%;
+  flex-shrink: 0;
+  padding-inline: var(--rail, var(--site-gutter));
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+/* A deep link opens below the page title, so keep its return control in view. */
+.site-return[data-anchored-return] {
+  position: sticky;
+  top: var(--site-header-height);
+  z-index: 30;
+}
+html:has(body > .site-return[data-anchored-return]) {
+  scroll-padding-top: calc(var(--site-header-height) + 57px);
+}
+html body:has(> .site-return[data-anchored-return]) [data-reading-rail][data-rail-ready] {
+  top: calc(var(--site-header-height) + 55px);
+}
+html body.building-pages:has(> .site-return[data-anchored-return]) main#main .building-formats {
+  top: calc(var(--site-header-height) + 49px);
+}
+html body > .site-return > a {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  gap: 8px;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 6px;
+  color: var(--ink);
+  font: 600 14px/1.35 var(--face, var(--site-font-body));
+  text-decoration: none;
+}
+html body > .site-return > a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--link-hover);
+  text-decoration: none;
+}
+.site-return a > [aria-hidden] { flex: none; }
+.site-return a > :last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,6 @@
+# Smaller gallery prints are served directly by the static asset binding.
+/gallery/:edition/originals/wide-*-print.png
+  Content-Disposition: attachment
+
+/gallery/:edition/originals/portraits-*-print.png
+  Content-Disposition: attachment

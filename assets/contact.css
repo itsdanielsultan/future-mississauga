@@ -1,6 +1,6 @@
 #main.contact-page .contact-options {
   display: grid;
-  gap: 12px;
+  gap: clamp(12px, 1.5vw, 20px);
   max-width: 720px;
 }
 

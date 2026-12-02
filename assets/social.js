@@ -1,4 +1,4 @@
-import {loadEditionPlates,plateCaption} from './edition-pictures.js';
+import {loadEditionPlates,pictureEditionCatalogue,plateCaption} from './edition-pictures.js?v=20261201-render-pins';
 const retryPreview = image => {
   if (image.dataset.retried) return;
   image.dataset.retried = 'true';
@@ -62,8 +62,9 @@ document.querySelector('#clearPortraits').addEventListener('click', () => {
 window.addEventListener('popstate', restore);
 restore();
 
-const plates = await loadEditionPlates();
 for (const card of cards) {
+  const link = card.querySelector('.image-link');
+  const plates = await loadEditionPlates(pictureEditionCatalogue(link.href, link.baseURI));
   const plate = plates.get(card.dataset.plate);
   if (!plate) continue;
   const image = card.querySelector('img');
